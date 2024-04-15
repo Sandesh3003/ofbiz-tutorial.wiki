@@ -1,3 +1,4 @@
+# PIES DATA MODEL
 The PIES data model consists of various entities and attributes that describe different aspects of a product, such as its identification, attributes, pricing, inventory, and more.
 It provides a structured and standardized way to organize and exchange product information, ensuring consistency and compatibility across different systems and organizations.
 #
@@ -17,3 +18,17 @@ The main entities in the PIES data model include:
 - PartInterchanges: Tracks the interchangeability of parts, allowing for cross-references between different part numbers.
 #
 By following the PIES data model, organizations can efficiently exchange and manage product information, improving collaboration and streamlining processes in the automotive industry.
+
+# PIES Data Model Mapping with the Ofbiz Data Model
+
+The PIES data model can be mapped to the Ofbiz data model to facilitate the integration and exchange of product information between systems. Here is an overview of the mapping:
+
+- Item: In the Ofbiz data model, the equivalent entity is the Product entity. It contains attributes such as part number, description, and dimensions.
+
+- Product Attribute: The Ofbiz data model has a similar entity called ProductAttribute. It represents specific attributes or characteristics of a product, such as color, weight, or material. To store the information from the Product Attribute entity of the PIES data model we give attr_type="PRODUCT_ATTRIBUTE" in the ProductAttribute Entity of the Ofbiz Data model.
+
+- ExtendedProductInformation: In Ofbiz, this can be mapped to the ProductAttribute entity, which provides additional information about a product.To store the information from the Extended Product Information entity of the PIES data model we give attr_type="EXTENDED_PRODUCT_INFORMATION" in the ProductAttribute Entity of the Ofbiz Data model
+
+- Pricing: Ofbiz has a ProductPrice entity that stores pricing information for a product.
+
+- DigitalAssets: The Ofbiz data model includes the Content entity, which can be used to store digital assets associated with a product, such as images, videos, or documents.
