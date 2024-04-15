@@ -32,3 +32,7 @@ The PIES data model can be mapped to the Ofbiz data model to facilitate the inte
 - Pricing: Ofbiz has a ProductPrice entity that stores pricing information for a product.
 
 - DigitalAssets: The Ofbiz data model includes the Content entity, which can be used to store digital assets associated with a product, such as images, videos, or documents.
+
+- Package: To map the Package information with the Ofbiz data model, a new entity called ProductShipmentBox is created. ProductShipmentBox serves as an association entity between Product and ShipmentBoxType, allowing for the representation of packaging units for a product.
+
+- PartInterchanges: In the Ofbiz data model, the PartInterchanges data can be mapped using the ProductAssoc entity. The ProductAssoc entity establishes associations between different products, allowing for cross-references and interchangeability of parts. This enables tracking and management of part interchanges within the system.
