@@ -102,7 +102,12 @@ The PIES data model can be mapped to the Ofbiz data model to facilitate the inte
 
 - __Package__: To map the Package information with the Ofbiz data model, a new entity called __ProductShipmentBox__ is created. __ProductShipmentBox__ serves as an association entity between Product and ShipmentBoxType, allowing for the representation of packaging units for a product.
 ```xml
-
+<ShipmentBoxType boxHeight="56.000000" boxLength="48.000000" boxWeight="1.150000" 
+    boxWidth="40.000000" dimensionUomId="LEN_in" shipmentBoxTypeId="P1000-01" 
+    weightUomId="WT_pg"/> 
+<ProductShipmentBox innerQuantity="90" packageBarCodeCharacters="083137190011" 
+    packageLevelGTIN="00083137190011" packageUom="PL" productId="10000" 
+    quantityOfEaches="1080" shipmentBoxTypeId="P1000-01"/>
 ```
 
 - __PartInterchanges__: In the Ofbiz data model, the PartInterchanges data can be mapped using the __ProductAssoc__ entity. The ProductAssoc entity establishes associations between different products, allowing for cross-references and interchangeability of parts. This enables tracking and management of part interchanges within the system.
