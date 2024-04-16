@@ -139,4 +139,4 @@ The PIES data model can be mapped to the Ofbiz data model to facilitate the inte
 - __PartInterchanges__: In the Ofbiz data model, the PartInterchanges data can be mapped using the __ProductAssoc__ entity. The ProductAssoc entity establishes associations between different products, allowing for cross-references and interchangeability of parts. This enables tracking and management of part interchanges within the system.
 
 #
-For complete mapping of the PIES data model please refer here.
+For complete mapping of the PIES data model please refer [here](https://github.com/Sandesh3003/ofbiz-tutorial/wiki/PIES-Mapping).
