@@ -5,6 +5,8 @@ It provides a structured and standardized way to organize and exchange product i
 The main entities in the PIES data model include:
 - Item: Represents a specific product and contains information such as its part number, description, and dimensions.
 
+- Part Terminology: this entity represents the standardized terms or nomenclature used to describe automotive parts. It ensures consistency in part identification and communication across different systems, suppliers, and retailers.
+
 - ProductAttribute: Describes a specific attribute or characteristic of a product, such as color, weight, or material.
 
 - ExtendedProductInformation: Provides additional information about a product, such as technical specifications or compatibility details.
@@ -16,6 +18,7 @@ The main entities in the PIES data model include:
 - Package: Represents a packaging unit for a product, such as a box or a pallet.
 
 - PartInterchanges: Tracks the interchangeability of parts, allowing for cross-references between different part numbers.
+
 #
 By following the PIES data model, organizations can efficiently exchange and manage product information, improving collaboration and streamlining processes in the automotive industry.
 
@@ -26,14 +29,30 @@ The PIES data model can be mapped to the Ofbiz data model to facilitate the inte
 - **Item**: In the Ofbiz data model, the equivalent entity is the **Product** entity. It contains attributes such as part number, description, and dimensions.
 
 ```xml
+<ProductCategory categoryName="DGGV" description="Lubegard" productCategoryId="BR000001"
+    productCategoryTypeId="AAIA_BRAND" />
+
 <Product brandName="Lubegard" internalName="Cooler Flush"
-        introductionDate="2021-07-01 00:00:00.0" productId="10000" productTypeId="SUBASSEMBLY" />
+    introductionDate="2021-07-01 00:00:00.0" productId="10000" productTypeId="SUBASSEMBLY" />
+
+<ProductCategoryMember fromDate="2021-07-01 00:00:00.0" productCategoryId="BR000001"
+    productId="10000" />
+
 <ProductMaint productId="10000" productMaintSeqId="00001" productMaintTypeId="A" />
-<Identifications>
-    <GoodIdentification goodIdentificationTypeId="UP_GTIN_QUALIFIER" idValue="083137190011"
-        productId="10000" />
-    <GoodIdentification goodIdentificationTypeId="PART_NUMBER" idValue="19001" productId="10000" />
-</Identifications>
+
+<GoodIdentification goodIdentificationTypeId="UP_GTIN_QUALIFIER" idValue="083137190011"
+    productId="10000" />
+<GoodIdentification goodIdentificationTypeId="PART_NUMBER" idValue="19001" productId="10000" />
+
+<SupplierProduct availableFromDate="1901-01-01 00:00:00.0" currencyUomId="USD"
+    minimumOrderQuantity="12.000000" partyId="BR-00001" productId="10000" />
+```
+- **Part Terminolgy**:In the Ofbiz data model, the **ProductCategory** entity can be used to map part terminology. This is achieved by creating a new **ProductCategory** record with the *productCategoryTypeId="PART_TERMINOLGY"*. This category type signifies that the associated products belong to a specific part terminology.
+```xml
+<ProductCategory categoryName="Transmission Cooler Flush" productCategoryId="16809"
+    productCategoryTypeId="PART_TERMINOLOGY" />
+<ProductCategoryMember fromDate="2024-04-12 00:00:00.0" productCategoryId="16809"
+    productId="10000" />
 ```
 - **Descriptions**: In Ofbiz, this can be mapped to the __Content__ entity, it can be used to store long descriptions through __DataResource__ -> __ElectronicMessage__ entity.
 
@@ -72,11 +91,18 @@ The PIES data model can be mapped to the Ofbiz data model to facilitate the inte
 
 ```xml
 <ProductPrice currencyUomId="USD" fromDate="2024-04-12 00:00:00.0" price="338.090"
-    productId="10000" productPricePurposeId="PURCHASE" productPriceTypeId="JBR"
+    productId="10000" productPricePurposeId="JOBBER_RETAILER" productPriceTypeId="JBR"
     productStoreGroupId="_NA_" termUomId="PE" />
+<ProductPriceChange currencyUomId="USD" fromDate="2024-04-12 00:00:00.0" productId="10000"
+    productPriceChangeId="PC10000-2" productPricePurposeId="JOBBER_RETAILER"
+    productPriceTypeId="RET" productStoreGroupId="_NA_" />
+
 <ProductPrice currencyUomId="USD" fromDate="2024-04-12 00:00:00.0" price="422.610"
-    productId="10000" productPricePurposeId="PURCHASE" productPriceTypeId="RET"
+    productId="10000" productPricePurposeId="JOBBER_RETAILER" productPriceTypeId="RET"
     productStoreGroupId="_NA_" termUomId="PE" />
+<ProductPriceChange currencyUomId="USD" fromDate="2024-04-12 00:00:00.0" productId="10000"
+    productPriceChangeId="PC10000-2" productPricePurposeId="JOBBER_RETAILER"
+    productPriceTypeId="RET" productStoreGroupId="_NA_" />
 ```
 
 - __DigitalAssets__: The Ofbiz data model includes the __Content__ entity, which can be used to store digital assets associated with a product, such as images, videos, or documents.
