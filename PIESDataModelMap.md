@@ -54,7 +54,7 @@ The PIES data model can be mapped to the Ofbiz data model to facilitate the inte
 <ProductCategoryMember fromDate="2024-04-12 00:00:00.0" productCategoryId="16809"
     productId="10000" />
 ```
-- **Descriptions**: In Ofbiz, this can be mapped to the __Content__ entity, it can be used to store long descriptions through __DataResource__ -> __ElectronicMessage__ entity.
+- **Descriptions**: In Ofbiz, this can be mapped to the __Content__ entity, it can be used to store long descriptions through __DataResource__ -> __ElectronicText__ entity.
 
 ```xml
 <DataResource dataResourceId="DRI10000-1" dataResourceName="ABR"
